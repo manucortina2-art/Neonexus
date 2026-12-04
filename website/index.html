@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Nexus</title>
+<meta name="description" content="Neo Nexus helps content creators and influencers grow their audience and turn it into reliable income.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident agency landing page for creators
+   IDEA a creator's network: platforms feed one hub that routes value into income streams
+   PICTURE live network diagram, platforms → Neo Nexus hub → revenue streams, pulses travelling
+   COLOUR deep navy #0d0d16, cyan #00d4ff lead, electric purple #a855f7 support, white ink
+   TYPE Inter 800 display + Inter text (brand typeface)
+   LAYOUT laptop: title band across, network full width beneath; phone: title, network (vertical), CTA */
+:root{color-scheme:dark;--bg:#0d0d16;--bg2:#13132a;--card:#1a1a2e;--line:#2d2d4e;--ink:#ffffff;--mute:#b4b8cc;--cy:#00d4ff;--pu:#a855f7;--gr:#10b981}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn.pri{background:var(--cy);color:#04121a;box-shadow:0 0 0 0 rgba(0,212,255,.5)}
+.btn.pri:hover{box-shadow:0 0 28px rgba(0,212,255,.45);transform:translateY(-1px)}
+.btn.sec{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.sec:hover{border-color:var(--cy)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(13,13,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo b{color:var(--cy)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.tools{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cy);color:#04121a}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.links{display:none}.tools{margin-left:auto}}
+@media(max-width:440px){nav .btn{display:none}}
+/* hero */
+.hero{background:radial-gradient(1100px 520px at 50% 108%,rgba(0,212,255,.16),transparent 70%),radial-gradient(700px 400px at 90% 10%,rgba(168,85,247,.14),transparent 70%),var(--bg);padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.htop .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fig{position:relative;height:clamp(380px,42vw,460px);margin-top:clamp(24px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Inter,sans-serif}
+@media(max-width:760px){.htop{grid-template-columns:minmax(0,1fr)}.fig{height:480px}}
+/* sections */
+.kicker{color:var(--cy);font-weight:600;margin-bottom:12px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.card:hover{border-color:rgba(0,212,255,.6)}
+.card p{color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(0,212,255,.12);color:var(--cy);margin-bottom:6px}
+.ico.p{background:rgba(168,85,247,.16);color:var(--pu)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--cy),var(--pu))}
+.steps li{position:relative;display:flex;flex-direction:column;gap:10px;padding-right:8px}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--bg2);border:2px solid var(--cy);display:grid;place-items:center;color:var(--cy);position:relative}
+.steps li:nth-child(n+3) .dot{border-color:var(--pu);color:var(--pu)}
+.steps p{color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:22px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--cy),var(--pu))}.steps li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:18px}.steps li .dot{grid-row:span 2}}
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);font-weight:500;font-size:15px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.checks svg{color:var(--gr);margin-top:2px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vals div{border-left:2px solid var(--cy);padding:4px 0 4px 16px}
+.vals div:nth-child(even){border-color:var(--pu)}
+.vals b{display:block;margin-bottom:4px}
+.vals span{color:var(--mute);font-size:15px}
+.about p+p{margin-top:16px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vals{grid-template-columns:minmax(0,1fr)}}
+/* careers */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.role small{color:var(--cy);font-size:13px;font-weight:600}
+.role p{color:var(--mute);font-size:15px}
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cy);font-size:24px;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:18px}
+/* contact */
+.contact{background:radial-gradient(800px 400px at 10% 0%,rgba(0,212,255,.14),transparent 70%),radial-gradient(700px 400px at 100% 100%,rgba(168,85,247,.16),transparent 70%),var(--bg2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,212,255,.2)}
+.note{font-size:14px;color:var(--mute)}
+.msg{grid-column:1/-1;border-radius:10px;padding:12px 14px;font-size:15px;display:none}
+.msg.ok{display:block;background:rgba(16,185,129,.14);border:1px solid var(--gr)}
+.msg.err{display:block;background:rgba(239,68,68,.12);border:1px solid #ef4444}
+.cinfo{display:grid;gap:14px;margin-top:26px}
+.cinfo a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-weight:500;min-height:44px}
+.cinfo svg{color:var(--cy);flex:none}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;flex-wrap:wrap;gap:18px}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Neo Nexus home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M10 22V10l12 12V10" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.4" fill="#00d4ff"/><circle cx="22" cy="22" r="2.4" fill="#a855f7"/></svg>
+      <span>Neo <b>Nexus</b></span>
+    </a>
+    <div class="links">
+      <a href="#services" data-i="nav.services">Services</a>
+      <a href="#how" data-i="nav.how">How it works</a>
+      <a href="#about" data-i="nav.about">About</a>
+      <a href="#careers" data-i="nav.careers">Careers</a>
+      <a href="#faq" data-i="nav.faq">FAQ</a>
+    </div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="l-en" data-l="en" aria-pressed="true">EN</button>
+        <button type="button" id="l-es" data-l="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn pri" href="#apply" data-i="nav.apply">Apply now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <p class="kicker" data-i="hero.k">Creator growth &amp; monetization agency</p>
+        <h1 data-i="hero.h">Grow your audience. Turn it into income.</h1>
+      </div>
+      <div>
+        <p class="lead" data-i="hero.p">Neo Nexus connects every platform you post on to one strategy, one team and more ways to get paid. You create. We handle the growth, the fans and the business behind it.</p>
+        <div class="cta">
+          <a class="btn pri" href="#apply" data-i="hero.c1">Apply to work with us</a>
+          <a class="btn sec" href="#how" data-i="hero.c2">See how it works</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Diagram: your platforms connect to Neo Nexus, which turns them into revenue streams"><svg id="net"></svg></div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" data-i="sv.k">Services</p><h2 data-i="sv.h">Everything a creator business needs, under one roof</h2></div>
+      <p class="lead" data-i="sv.p">Pick the full package or the pieces you need. Every creator gets a dedicated manager and a plan built around their niche, goals and boundaries.</p>
+    </div>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" data-i="hw.k">How it works</p><h2 data-i="hw.h">From first call to steady growth</h2></div>
+      <p class="lead" data-i="hw.p">A clear process, no long-term lock-ins, and you approve everything that goes out under your name.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="for">
+  <div class="wrap who">
+    <div>
+      <p class="kicker" data-i="wh.k">Who we work with</p>
+      <h2 data-i="wh.h">Built for creators ready to take it seriously</h2>
+      <p class="lead" style="margin-top:18px" data-i="wh.p">Whether you are just starting to gain traction or already have a big following that is not paying what it should, we meet you where you are.</p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <ul class="checks" id="checks"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kicker" data-i="ab.k">About Neo Nexus</p>
+      <h2 data-i="ab.h">The team behind the creator</h2>
+      <p class="lead" style="margin-top:18px" data-i="ab.p1">Most creators burn out doing five jobs at once: making content, answering fans, negotiating deals, reading analytics and doing the books.</p>
+      <p class="lead" data-i="ab.p2">Neo Nexus exists so you can do the one job only you can do. Our strategists, editors, community managers and finance team work as an extension of you, with full transparency on what we do and what you earn.</p>
+    </div>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="band" id="careers">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" data-i="cr.k">Careers</p><h2 data-i="cr.h">Join the team</h2></div>
+      <p class="lead" data-i="cr.p">We are a remote-first team that loves the creator economy. If you are fast, reliable and creative, we want to hear from you.</p>
+    </div>
+    <div class="roles" id="roles"></div>
+    <p style="margin-top:24px"><a class="btn sec" href="#apply" id="careerBtn" data-i="cr.c">Send us your application</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" data-i="fq.k">FAQ</p><h2 data-i="fq.h">Questions creators ask us</h2></div>
+    </div>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="apply">
+  <div class="wrap cgrid">
+    <div>
+      <p class="kicker" data-i="ap.k">Apply</p>
+      <h2 data-i="ap.h">Let's build your creator business</h2>
+      <p class="lead" style="margin-top:18px" data-i="ap.p">Tell us about you and your channels. We review every application and reply within 48 hours.</p>
+      <div class="cinfo">
+        <a href="mailto:hello@neonexus.co"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@neonexus.co</a>
+        <a href="https://instagram.com/" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@neonexus</a>
+      </div>
+    </div>
+    <form id="form" name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="apply">
+      <p hidden><label>Leave empty <input name="bot-field"></label></p>
+      <label><span data-i="f.name">Full name</span><input id="f-name" name="name" required autocomplete="name"></label>
+      <label><span data-i="f.email">Email</span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i="f.type">I am a…</span>
+        <select id="f-type" name="type">
+          <option value="creator" data-i="f.t1">Creator / influencer</option>
+          <option value="brand" data-i="f.t2">Brand looking to partner</option>
+          <option value="job" data-i="f.t3">Job applicant</option>
+        </select>
+      </label>
+      <label><span data-i="f.size">Total followers</span>
+        <select id="f-size" name="followers">
+          <option>&lt; 10K</option><option>10K – 50K</option><option>50K – 250K</option><option>250K – 1M</option><option>1M+</option>
+        </select>
+      </label>
+      <label class="full"><span data-i="f.link">Main profile link</span><input id="f-link" name="profile" type="url" placeholder="https://" autocomplete="url"></label>
+      <label class="full"><span data-i="f.msg">What do you want to achieve?</span><textarea id="f-msg" name="message"></textarea></label>
+      <div class="msg" id="fmsg" role="status"></div>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+        <p class="note" data-i="f.note">We never share your details.</p>
+        <button class="btn pri" type="submit" id="f-send" data-i="f.send">Send application</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Neo Nexus. <span data-i="ft.r">All rights reserved.</span></span>
+    <nav aria-label="Footer">
+      <a href="#services" data-i="nav.services">Services</a>
+      <a href="#how" data-i="nav.how">How it works</a>
+      <a href="#careers" data-i="nav.careers">Careers</a>
+      <a href="#apply" data-i="nav.apply">Apply now</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+en:{"nav.services":"Services","nav.how":"How it works","nav.about":"About","nav.careers":"Careers","nav.faq":"FAQ","nav.apply":"Apply now",
+"hero.k":"Creator growth & monetization agency","hero.h":"Grow your audience. Turn it into income.","hero.p":"Neo Nexus connects every platform you post on to one strategy, one team and more ways to get paid. You create. We handle the growth, the fans and the business behind it.","hero.c1":"Apply to work with us","hero.c2":"See how it works",
+"sv.k":"Services","sv.h":"Everything a creator business needs, under one roof","sv.p":"Pick the full package or the pieces you need. Every creator gets a dedicated manager and a plan built around their niche, goals and boundaries.",
+"hw.k":"How it works","hw.h":"From first call to steady growth","hw.p":"A clear process, no long-term lock-ins, and you approve everything that goes out under your name.",
+"wh.k":"Who we work with","wh.h":"Built for creators ready to take it seriously","wh.p":"Whether you are just starting to gain traction or already have a big following that is not paying what it should, we meet you where you are.",
+"ab.k":"About Neo Nexus","ab.h":"The team behind the creator","ab.p1":"Most creators burn out doing five jobs at once: making content, answering fans, negotiating deals, reading analytics and doing the books.","ab.p2":"Neo Nexus exists so you can do the one job only you can do. Our strategists, editors, community managers and finance team work as an extension of you, with full transparency on what we do and what you earn.",
+"cr.k":"Careers","cr.h":"Join the team","cr.p":"We are a remote-first team that loves the creator economy. If you are fast, reliable and creative, we want to hear from you.","cr.c":"Send us your application",
+"fq.k":"FAQ","fq.h":"Questions creators ask us",
+"ap.k":"Apply","ap.h":"Let's build your creator business","ap.p":"Tell us about you and your channels. We review every application and reply within 48 hours.",
+"f.name":"Full name","f.email":"Email","f.type":"I am a…","f.t1":"Creator / influencer","f.t2":"Brand looking to partner","f.t3":"Job applicant","f.size":"Total followers","f.link":"Main profile link","f.msg":"What do you want to achieve?","f.note":"We never share your details.","f.send":"Send application","f.sending":"Sending…",
+"f.ok":"Thanks! Your application is in. We'll reply within 48 hours.","f.bad":"Please add your name and a valid email.","f.fail":"We couldn't send your application right now. Please email us at hello@neonexus.co.",
+"ft.r":"All rights reserved.","hub":"Neo Nexus","you":"Your platforms","inc":"Your income",
+"r":["Subscriptions","Brand deals","Paid content","Merch & products"],
+"svc":[["Growth strategy","A content and posting plan per platform, built from your analytics, trends and what your audience actually responds to."],["Content production","Editing, short-form clips, thumbnails and captions so you can post more often without filming more."],["Fan engagement","Community and DM management in your voice, so every fan feels seen and loyal followers become paying supporters."],["Monetization","Subscriptions, paid content, digital products and pricing that turn attention into recurring revenue."],["Brand partnerships","We pitch, negotiate and manage sponsorships that fit your image, and make sure you are paid on time."],["Analytics & finance","Monthly reports on growth and earnings, plus invoicing and payouts handled by our finance team."]],
+"steps":[["Discovery call","We learn about you, your channels, your goals and your limits. No commitment."],["Custom plan","Within a week you get a growth and revenue plan with clear targets for the first 90 days."],["Launch","Your manager and team start producing, posting, engaging and pitching brands."],["Grow & report","Monthly reviews of what's working, what you've earned and what we do next."]],
+"tags":["Lifestyle","Fitness","Beauty & fashion","Gaming","Music","Travel","Education","Comedy"],
+"checks":["You post regularly on at least one platform","You want to grow, but don't have time to manage everything","You want more income from the audience you already have","You value transparency and want to stay in control of your brand"],
+"vals":[["Creator first","Your name, your rules. Nothing goes out without your OK."],["Transparent","You see every number: growth, revenue and our share."],["Data driven","Decisions come from analytics, not guesses."],["Always on","Our team works in shifts so your fans never wait."]],
+"roles":[["Remote · Full or part time","Chatter / community manager","Talk with fans in the creator's voice and keep the community active."],["Remote · Full time","Video editor","Cut short-form clips, reels and long-form videos that perform."],["Remote · Full time","Talent manager","Be the main point of contact for a group of creators and drive their growth."],["Remote · Part time","Social media assistant","Schedule posts, track trends and keep content calendars on track."]],
+"faq":[["Do I need a minimum number of followers?","No fixed minimum. We look at consistency, engagement and potential more than raw numbers."],["How do you get paid?","Usually a percentage of the revenue we help generate, agreed upfront in a written contract. No hidden fees."],["Do I keep control of my accounts and content?","Yes. You own your accounts and content, and you approve the plan and anything published in your name."],["Which platforms do you work with?","Instagram, TikTok, YouTube, Twitch, X and subscription platforms. We'll recommend where you should focus."],["Is there a long-term contract?","No long lock-ins. We earn your trust month by month."]]},
+es:{"nav.services":"Servicios","nav.how":"Cómo funciona","nav.about":"Nosotros","nav.careers":"Empleo","nav.faq":"FAQ","nav.apply":"Aplicar",
+"hero.k":"Agencia de crecimiento y monetización para creadores","hero.h":"Haz crecer tu audiencia. Conviértela en ingresos.","hero.p":"Neo Nexus conecta cada plataforma en la que publicas con una estrategia, un equipo y más formas de ganar dinero. Tú creas. Nosotros nos encargamos del crecimiento, los fans y el negocio.","hero.c1":"Quiero trabajar con vosotros","hero.c2":"Ver cómo funciona",
+"sv.k":"Servicios","sv.h":"Todo lo que necesita tu negocio como creador, en un solo lugar","sv.p":"Elige el paquete completo o solo lo que necesitas. Cada creador tiene un mánager dedicado y un plan hecho a medida de su nicho, objetivos y límites.",
+"hw.k":"Cómo funciona","hw.h":"De la primera llamada al crecimiento constante","hw.p":"Un proceso claro, sin permanencias largas, y tú apruebas todo lo que se publica con tu nombre.",
+"wh.k":"Con quién trabajamos","wh.h":"Para creadores que quieren tomárselo en serio","wh.p":"Tanto si estás empezando a despegar como si ya tienes una gran comunidad que no te da lo que debería, empezamos desde donde estás.",
+"ab.k":"Sobre Neo Nexus","ab.h":"El equipo detrás del creador","ab.p1":"La mayoría de creadores se queman haciendo cinco trabajos a la vez: crear contenido, responder a fans, negociar acuerdos, analizar datos y llevar las cuentas.","ab.p2":"Neo Nexus existe para que hagas el único trabajo que solo tú puedes hacer. Nuestros estrategas, editores, community managers y equipo de finanzas trabajan como una extensión de ti, con total transparencia sobre lo que hacemos y lo que ganas.",
+"cr.k":"Empleo","cr.h":"Únete al equipo","cr.p":"Somos un equipo en remoto apasionado por la economía de creadores. Si eres rápido, fiable y creativo, queremos conocerte.","cr.c":"Envíanos tu candidatura",
+"fq.k":"FAQ","fq.h":"Preguntas que nos hacen los creadores",
+"ap.k":"Aplicar","ap.h":"Construyamos tu negocio como creador","ap.p":"Cuéntanos sobre ti y tus canales. Revisamos cada solicitud y respondemos en 48 horas.",
+"f.name":"Nombre completo","f.email":"Email","f.type":"Soy…","f.t1":"Creador / influencer","f.t2":"Marca que busca colaborar","f.t3":"Candidato a empleo","f.size":"Seguidores totales","f.link":"Enlace a tu perfil principal","f.msg":"¿Qué quieres conseguir?","f.note":"Nunca compartimos tus datos.","f.send":"Enviar solicitud","f.sending":"Enviando…",
+"f.ok":"¡Gracias! Hemos recibido tu solicitud. Te responderemos en 48 horas.","f.bad":"Añade tu nombre y un email válido.","f.fail":"No hemos podido enviar tu solicitud ahora mismo. Escríbenos a hello@neonexus.co.",
+"ft.r":"Todos los derechos reservados.","hub":"Neo Nexus","you":"Tus plataformas","inc":"Tus ingresos",
+"r":["Suscripciones","Marcas","Contenido de pago","Merch y productos"],
+"svc":[["Estrategia de crecimiento","Un plan de contenido y publicación por plataforma, basado en tus datos, las tendencias y lo que de verdad funciona con tu audiencia."],["Producción de contenido","Edición, clips cortos, miniaturas y textos para que publiques más sin grabar más."],["Gestión de fans","Gestión de comunidad y mensajes con tu voz, para que cada fan se sienta escuchado y los más fieles se conviertan en clientes."],["Monetización","Suscripciones, contenido de pago, productos digitales y precios que convierten la atención en ingresos recurrentes."],["Colaboraciones con marcas","Buscamos, negociamos y gestionamos patrocinios que encajan con tu imagen, y nos aseguramos de que cobres a tiempo."],["Analítica y finanzas","Informes mensuales de crecimiento e ingresos, y facturación y pagos gestionados por nuestro equipo de finanzas."]],
+"steps":[["Llamada inicial","Conocemos tus canales, tus objetivos y tus límites. Sin compromiso."],["Plan a medida","En una semana recibes un plan de crecimiento e ingresos con objetivos claros para los primeros 90 días."],["Lanzamiento","Tu mánager y el equipo empiezan a producir, publicar, interactuar y contactar marcas."],["Crecer y medir","Revisiones mensuales de lo que funciona, lo que has ganado y los siguientes pasos."]],
+"tags":["Lifestyle","Fitness","Belleza y moda","Gaming","Música","Viajes","Educación","Humor"],
+"checks":["Publicas con regularidad en al menos una plataforma","Quieres crecer, pero no tienes tiempo para gestionarlo todo","Quieres ganar más con la audiencia que ya tienes","Valoras la transparencia y quieres mantener el control de tu marca"],
+"vals":[["El creador primero","Tu nombre, tus reglas. Nada se publica sin tu OK."],["Transparencia","Ves todos los números: crecimiento, ingresos y nuestra parte."],["Basado en datos","Decidimos con analítica, no con suposiciones."],["Siempre activos","Trabajamos por turnos para que tus fans nunca esperen."]],
+"roles":[["Remoto · Jornada completa o parcial","Chatter / community manager","Habla con los fans con la voz del creador y mantén la comunidad activa."],["Remoto · Jornada completa","Editor de vídeo","Edita clips cortos, reels y vídeos largos que funcionen."],["Remoto · Jornada completa","Talent manager","Sé el contacto principal de un grupo de creadores e impulsa su crecimiento."],["Remoto · Media jornada","Asistente de redes sociales","Programa publicaciones, sigue tendencias y mantén los calendarios al día."]],
+"faq":[["¿Necesito un mínimo de seguidores?","No hay un mínimo fijo. Valoramos más la constancia, la interacción y el potencial que las cifras."],["¿Cómo cobráis?","Normalmente un porcentaje de los ingresos que ayudamos a generar, acordado por escrito desde el principio. Sin costes ocultos."],["¿Mantengo el control de mis cuentas y contenido?","Sí. Las cuentas y el contenido son tuyos, y tú apruebas el plan y todo lo que se publica con tu nombre."],["¿Con qué plataformas trabajáis?","Instagram, TikTok, YouTube, Twitch, X y plataformas de suscripción. Te recomendamos dónde centrarte."],["¿Hay permanencia?","Sin permanencias largas. Nos ganamos tu confianza mes a mes."]]}
+};
+const I={
+grow:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
+hand:'<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5 5 0 0 1 5.8-.9l.5.2a3 3 0 0 0 2.2.2L21 5"/><path d="m3 13 6.5 6.5a1.4 1.4 0 0 0 2-2"/><path d="M3 4h6l1 1"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/>',
+loop:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+check:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>'};
+const svg=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const $=id=>document.getElementById(id);
+let L='en';
+try{const s=localStorage.getItem('nn-lang');if(s==='es'||s==='en')L=s;else if((navigator.language||'').toLowerCase().startsWith('es'))L='es'}catch(e){}
+
+function render(){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.textContent=v});
+  $('l-en').setAttribute('aria-pressed',L==='en');$('l-es').setAttribute('aria-pressed',L==='es');
+  const si=['grow','film','chat','coin','hand','chart'];
+  $('svc').innerHTML=t.svc.map((s,i)=>`<article class="card"><div class="ico${i%2?' p':''}">${svg(si[i])}</div><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+  const st=['phone','map','rocket','loop'];
+  $('steps').innerHTML=t.steps.map((s,i)=>`<li><span class="dot">${svg(st[i],20)}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+  $('tags').innerHTML=t.tags.map(x=>`<span class="tag">${x}</span>`).join('');
+  $('checks').innerHTML=t.checks.map(x=>`<li>${svg('check',24)}<span>${x}</span></li>`).join('');
+  $('vals').innerHTML=t.vals.map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join('');
+  $('roles').innerHTML=t.roles.map(r=>`<article class="role"><small>${r[0]}</small><h3>${r[1]}</h3><p>${r[2]}</p></article>`).join('');
+  $('faqs').innerHTML=t.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+  draw();
+}
+
+const s=$('net');
+const P=['Instagram','TikTok','YouTube','Twitch'];
+function pill(x,y,w,h,label,col,sub){
+  return `<g><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#1a1a2e" stroke="${col}" stroke-opacity=".75" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="${sub||15}" font-weight="600">${label}</text></g>`;
+}
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const t=T[L],R=t.r,cy='#00d4ff',pu='#a855f7';
+  let o='<defs><radialGradient id="hg"><stop offset="0" stop-color="#00d4ff" stop-opacity=".55"/><stop offset=".55" stop-color="#a855f7" stop-opacity=".18"/><stop offset="1" stop-color="#0d0d16" stop-opacity="0"/></radialGradient><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>';
+  const vert=W<620;
+  let A=[],B=[],hx=W/2,hy=H/2,hr=vert?50:Math.min(74,H*.17);
+  const paths=[];
+  if(!vert){
+    const pw=Math.min(170,W*.2),ph=46,lx=pw/2+4,rx=W-pw/2-4;
+    const gap=(H-90)/3;
+    P.forEach((p,i)=>A.push([lx,60+gap*i]));
+    R.forEach((r,i)=>B.push([rx,60+gap*i]));
+    o+=`<text x="${lx}" y="22" text-anchor="middle" fill="#b4b8cc" font-size="14">${t.you}</text><text x="${rx}" y="22" text-anchor="middle" fill="#b4b8cc" font-size="14">${t.inc}</text>`;
+    A.forEach(([x,y])=>{const sx=x+pw/2,c=(hx-sx)/2;paths.push([`M${sx},${y} C${sx+c},${y} ${hx-hr-c},${hy} ${hx-hr},${hy}`,cy])});
+    B.forEach(([x,y])=>{const ex=x-pw/2,c=(ex-hx)/2;paths.push([`M${hx+hr},${hy} C${hx+hr+c},${hy} ${ex-c},${y} ${ex},${y}`,pu])});
+    paths.forEach(([d,c])=>{o+=`<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".14" stroke-width="8"/><path d="${d}" fill="none" stroke="${c}" stroke-opacity=".7" stroke-width="1.6"/>`});
+    A.forEach(([x,y],i)=>o+=pill(x,y,pw,ph,P[i],cy));
+    B.forEach(([x,y],i)=>o+=pill(x,y,pw,ph,R[i],pu,R[i].length>15?13:15));
+  }else{
+    const n=4,cw=(W-8)/n,ph=38,top=48,bot=H-ph/2-6,row2=bot-ph-14;
+    hy=(top+row2)/2;
+    P.forEach((p,i)=>A.push([4+cw*i+cw/2,top]));
+    const bw=(W-12)/2;
+    R.forEach((r,i)=>B.push([4+bw/2+(i%2)*(bw+4),i<2?row2:bot]));
+    o+=`<text x="${W/2}" y="16" text-anchor="middle" fill="#b4b8cc" font-size="13">${t.you}</text>`;
+    A.forEach(([x,y])=>{const sy=y+ph/2;paths.push([`M${x},${sy} C${x},${(sy+hy)/2} ${hx},${hy-hr-30} ${hx},${hy-hr}`,cy])});
+    B.forEach(([x,y],i)=>{const ey=y-ph/2;const ex=i<2?x:x+(x<hx?bw*.3:-bw*.3);paths.push([`M${hx},${hy+hr} C${hx},${hy+hr+30} ${ex},${ey-30} ${ex},${ey}`,pu])});
+    paths.forEach(([d,c],i)=>{if(i>=6)return;o+=`<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".14" stroke-width="7"/><path d="${d}" fill="none" stroke="${c}" stroke-opacity=".7" stroke-width="1.5"/>`});
+    A.forEach(([x,y],i)=>o+=pill(x,y,cw-6,ph,P[i],cy,12));
+    B.forEach(([x,y],i)=>o+=pill(x,y,bw-4,ph,R[i],pu,13));
+  }
+  o+=`<circle cx="${hx}" cy="${hy}" r="${hr*2}" fill="url(#hg)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="#13132a" stroke="url(#hb)" stroke-width="3"/><circle cx="${hx}" cy="${hy}" r="${hr-10}" fill="none" stroke="#2d2d4e" stroke-dasharray="3 6"/>`;
+  const k=hr/36;
+  o+=`<g transform="translate(${hx-14*k},${hy-20*k}) scale(${k})"><path d="M2 22V2l24 20V2" fill="none" stroke="url(#hb)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="${hx}" y="${hy+hr*.62}" text-anchor="middle" fill="#fff" font-size="${vert?11:13}" font-weight="700">${t.hub}</text>`;
+  const usable=vert?paths.slice(0,6):paths;
+  usable.forEach(([d,c],i)=>{const dur=(2.6+(i%4)*.45).toFixed(2);const bg=(i*.37).toFixed(2);o+=`<circle class="pulse" r="4" fill="${c}" opacity="0"><set attributeName="opacity" to="1" begin="${bg}s"/><animateMotion dur="${dur}s" begin="${bg}s" repeatCount="indefinite" path="${d}"/></circle>`});
+  s.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('nn-lang',L)}catch(e){}render()}));
+$('careerBtn').addEventListener('click',()=>{$('f-type').value='job'});
+
+const f=$('form'),m=$('fmsg');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=T[L];m.className='msg';
+  const name=$('f-name').value.trim(),em=$('f-email').value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent=t['f.bad'];m.className='msg err';return}
+  const btn=$('f-send');btn.disabled=true;btn.textContent=t['f.sending'];
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    m.textContent=t['f.ok'];m.className='msg ok';f.reset();
+  }catch(err){m.textContent=t['f.fail'];m.className='msg err'}
+  btn.disabled=false;btn.textContent=t['f.send'];
+});
+$('yr').textContent=new Date().getFullYear();
+render();
+}
+</script>
+</body>
+</html>
